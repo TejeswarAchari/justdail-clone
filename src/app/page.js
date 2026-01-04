@@ -2,64 +2,193 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="max-w-7xl mx-auto px-6 mt-6">
+      
+      {/* Heading */}
+      <h1 className="text-2xl font-semibold text-gray-900 mb-4">
+        Search across <span className="font-bold">'5.9 Crore+'</span>{" "}
+        <span className="text-blue-600">Products & Services</span>
+      </h1>
+
+      {/* Search Bar Row */}
+      <div className="flex items-center gap-4">
+
+        {/* Location Input */}
+        <div className="flex items-center gap-2 h-14 w-72 px-4
+                        border border-gray-400 rounded-lg bg-white">
+          <span className="text-gray-500">📍</span>
+          <input
+            type="text"
+            defaultValue="Tngos Colony, Hyderabad"
+            className="w-full outline-none text-sm text-gray-800 bg-transparent"
+          />
+        </div>
+
+        {/* Search Input */}
+        <div className="flex items-center h-14 flex-1 px-4
+                        border border-gray-400 rounded-lg bg-white">
+          <input
+            type="text"
+            placeholder="Search for Spa & Salons"
+            className="flex-1 outline-none text-sm text-gray-800 bg-transparent"
+          />
+
+          {/* Mic */}
+          <button className="mx-3 text-blue-600 text-lg">🎤</button>
+
+          {/* Search Button */}
+          <button className="h-10 w-10 bg-orange-500 hover:bg-orange-600
+                             rounded-md flex items-center justify-center text-white">
+            🔍
+          </button>
+        </div>
+
+        {/* Download App */}
+        <a
+          href="https://www.justdial.com/JD-ON-MOBILE"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <button
+            className="h-14 px-4 flex items-center gap-2
+                       border border-gray-300 rounded-lg
+                       text-sm hover:bg-gray-50 bg-white"
+          >
+            <span>📱</span>
+         <span className="font-bold">Download App</span>
+          </button>
+        </a>
+      </div>
+
+
+{/* Promo Card */}
+      <div className="mt-10 rounded-2xl bg-purple-700 text-white p-8 flex items-center justify-between">
+  <div>
+    <h2 className="text-2xl font-bold mb-2">
+      Boost Your Visibility on Justdial
+    </h2>
+    <p className="text-sm opacity-90 mb-4">
+      Complete your business profile to rank higher in search
+    </p>
+    <button className="bg-yellow-400 text-black font-semibold px-4 py-2 rounded-lg">
+      Update Your Info Now
+    </button>
+  </div>
+
+  <img
+    src="/promo-person.avif"
+    alt="Promo"
+    className="h-40 hidden md:block rounded-lg object-cover"
+  />
+</div>
+
+
+{/* Categories Scroll */}
+<div className="flex gap-4 overflow-x-auto mt-10 pb-3">
+  {[
+    {
+      title: "B2B",
+      subtitle: "Quick Quotes",
+      bg: "bg-blue-600",
+      img: "/b2b.webp",
+    },
+    {
+      title: "Repairs & Services",
+      subtitle: "Get Nearest Vendor",
+      bg: "bg-indigo-600",
+      img: "/repairs.avif",
+    },
+    {
+      title: "Real Estate",
+      subtitle: "Finest Agents",
+      bg: "bg-purple-600",
+      img: "/realestate.avif",
+    },
+    {
+      title: "Doctors",
+      subtitle: "Book Now",
+      bg: "bg-green-600",
+      img: "/doctors.jpg",
+    },
+  ].map((item) => (
+    <div
+      key={item.title}
+      className={`min-w-[260px] h-48 rounded-2xl p-5 text-white flex justify-between ${item.bg}`}
+    >
+      {/* Text */}
+      <div>
+        <h3 className="text-lg font-semibold">{item.title}</h3>
+        <p className="text-sm mt-1 opacity-90">{item.subtitle}</p>
+      </div>
+
+      {/* Image */}
+      <div className="relative h-28 w-28 self-end">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+          src={item.img}
+          alt={item.title}
+          fill
+          className="object-contain rounded-full"
+          sizes="112px"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
     </div>
+  ))}
+</div>
+
+{/* Categories Grid */}
+<div className="mt-12 grid grid-cols-10 gap-x-6 gap-y-10">
+  {[
+    { name: "Restaurants", icon: "🍽️" },
+    { name: "Hotels", icon: "🏨" },
+    { name: "Beauty\nSpa", icon: "💆‍♀️" },
+    { name: "Home\nDecor", icon: "🛋️" },
+    { name: "Wedding\nPlanning", icon: "💍", highlight: true },
+
+    { name: "Education", icon: "🎓" },
+    { name: "Rent & Hire", icon: "📦" },
+    { name: "Hospitals", icon: "🏥" },
+    { name: "Contractors", icon: "👷" },
+    { name: "Pet Shops", icon: "🐾" },
+
+    { name: "PG/Hostels", icon: "🛏️" },
+    { name: "Estate\nAgent", icon: "🏠" },
+    { name: "Dentists", icon: "🦷" },
+    { name: "Gym", icon: "🏋️" },
+    { name: "Loans", icon: "💰" },
+
+    { name: "Event\nOrganisers", icon: "🎉" },
+    { name: "Driving\nSchools", icon: "🚗" },
+    { name: "Packers &\nMovers", icon: "🚚" },
+    { name: "Courier\nService", icon: "📦" },
+    { name: "Popular\nCategories", icon: "☰" },
+  ].map((item) => (
+    <div
+      key={item.name}
+      className="flex flex-col items-center text-center cursor-pointer group"
+    >
+      {/* Icon Box */}
+      <div
+        className={`w-20 h-20 rounded-2xl border flex items-center justify-center text-3xl
+        ${
+          item.highlight
+            ? "border-pink-500"
+            : "border-gray-300"
+        }
+        group-hover:shadow-md transition`}
+      >
+        {item.icon}
+      </div>
+
+      {/* Label */}
+      <p className="mt-3 text-sm text-gray-900 leading-tight whitespace-pre-line">
+        {item.name}
+      </p>
+    </div>
+  ))}
+</div>
+
+
+    </div>
+    
   );
 }
